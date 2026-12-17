@@ -1,5 +1,5 @@
 const input = document.getElementById("username");
-const uuidApi = "https://api.minecraftservices.com/minecraft/profile/lookup/name/";
+const uuidApi = "https://playerdb.co/api/player/minecraft/";
 
 async function handleInput(event) {
 	const uuid = getUuid(event.target.value);
