@@ -5,7 +5,7 @@ async function handleInput(event) {
 	const username = event.target.value;
 	
 	try {
-		const response = await fetch(uuidApi + name);
+		const response = await fetch(uuidApi + username);
 		
 		if (!response.ok) {
 			throw new Error(`HTTP Fehler: ${response.status}`);
