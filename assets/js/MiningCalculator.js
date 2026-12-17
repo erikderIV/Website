@@ -2,12 +2,8 @@ const input = document.getElementById("username");
 const uuidApi = "https://playerdb.co/api/player/minecraft/";
 
 async function handleInput(event) {
-	const uuid = getUuid(event.target.value);
+	const username = event.target.value;
 	
-	console.log(uuid);
-}
-
-async function getUuid(name) {
 	try {
 		const response = await fetch(uuidApi + name);
 		
@@ -16,11 +12,13 @@ async function getUuid(name) {
 		}
 		
 		const data = await response.json();
-		
-		console.log(data);
 	} catch(error) {
-		console.error(error + " with " + name);
+		console.error(error);
 	}
+	
+	const uuid = data.player.raw_id;
+	
+	console.log(uuid);
 }
 
 input.addEventListener("input", handleInput);
