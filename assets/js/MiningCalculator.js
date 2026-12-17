@@ -19,7 +19,7 @@ async function getUuid(name) {
 		
 		console.log(data);
 	} catch(error) {
-		console.error(error);
+		console.error(error + " with " + name);
 	}
 }
 
