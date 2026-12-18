@@ -1,19 +1,135 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-	<meta charset="UFT-8">
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	
+
 	<title>Mining Calculator</title>
-	
-	<link rel="stylesheet" href="assets\css\main.css">
-	
-	<script src="assets\js\MiningCalculator.js" defer></script>
+
+	<link rel="stylesheet" href="assets/css/main.css">
+
+	<script src="assets/js/ProfileLoader.js" defer></script>
+	<script src="assets/js/MiningCalculator.js" defer></script>
 </head>
 
 <body>
 	<div class="content-layout">
-		<input type="text" id="username" placeholder="Enter your name"/>
+		<h1 class="page-title">Mining Calculator</h1>
+		<input type="text" id="username" placeholder="Enter your Minecraft name" autocomplete="off" spellcheck="false" />
+		<div id="search-display" class="search-display"></div>
+		<div id="profiles-display" class="profiles-display"></div>
+		<div class="mining-calculator">
+			<div id="stats-display" class="stats-display">
+				<label>Mining Speed: <input type="number" id="mining-speed" placeholder="Enter your Mining Speed" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Gemstone Mining Speed: <input type="number" id="gemstone-mining-speed" placeholder="Enter your Gemstone Mining Speed" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Dwarven Metal Mining Speed: <input type="number" id="dwarven-metal-mining-speed" placeholder="Enter your Dwarven Metal Mining Speed" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Pristine: <input type="number" id="pristine" placeholder="Enter your Pristine" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Mining Fortune: <input type="number" id="mining-fortune" placeholder="Enter your Mining Fortune" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Ore Fortune: <input type="number" id="ore-fortune" placeholder="Enter your Ore Fortune" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Block Fortune: <input type="number" id="block-fortune" placeholder="Enter your Block Fortune" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Gemstone Fortune: <input type="number" id="gemstone-fortune" placeholder="Enter your Gemstone Fortune" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Dwarven Metal Fortune: <input type="number" id="dwarven-metal-fortune" placeholder="Enter your Dwarven Metal Fortune" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Mining Spread: <input type="number" id="mining-spread" placeholder="Enter your Mining Spread" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Hardstone Spread: <input type="number" id="hardstone-spread" placeholder="Enter your Hardstone Spread" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Gemstone Spread: <input type="number" id="gemstone-spread" placeholder="Enter your Gemstone Spread" autocomplete="off" spellcheck="false" min="0" /></label>
+				<label>Compact Level: <input type="number" id="compact" placeholder="Enter your Compact Level" autocomplete="off" spellcheck="false" min="0" max="10" /></label>
+				<label>Titanium Insanium Level: <input type="number" id="titanium-insanium" placeholder="Enter your Titanium Insanium Level" autocomplete="off" spellcheck="false" min="0" max="50" /></label>
+				<label>Skymall Buff: 
+					<select id="skymall-buff">
+						<option value="1"></option>
+						<option value="2">+100 Mining Speed</option>
+						<option value="3">+50 Mining Fortune</option>
+						<option value="4">+15% More Powder</option>
+						<option value="5">-20% Ability Cooldown</option>
+						<option value="6">10x Golden/Diamond Goblin Chance</option>
+						<option value="7">5x Titanium Drops</option>
+					</select>
+				</label>
+			</div>
+			<div id="calculation-display" class="calculation-display">
+				<label>
+					Block Type:
+					<select id="block-type">
+						<option value="0">Coal Ore</option>
+						<option value="1">Iron Ore</option>
+						<option value="2">Gold Ore</option>
+						<option value="3">Lapis Lazuli Ore</option>
+						<option value="4">Redstone Ore</option>
+						<option value="5">Emerald Ore</option>
+						<option value="6">Diamond Ore</option>
+						<option value="7">Pure Coal</option>
+						<option value="8">Pure Iron</option>
+						<option value="9">Pure Gold</option>
+						<option value="10">Pure Lapis Lazuli</option>
+						<option value="11">Pure Redstone</option>
+						<option value="12">Pure Emerald</option>
+						<option value="13">Pure Diamond</option>
+						<option value="14">Nether Quartz Ore</option>
+						<option value="15">Pure Quartz</option>
+						<option value="16">Sulphur Ore</option>
+						<option value="17">Cobblestone</option>
+						<option value="18">Stone</option>
+						<option value="19">Sand</option>
+						<option value="20">Gravel</option>
+						<option value="21">Ice</option>
+						<option value="22">End Stone</option>
+						<option value="24">Obsidian</option>
+						<option value="25">Netherrack</option>
+						<option value="26">Glowstone</option>
+						<option value="27">Red Sand</option>
+						<option value="28">Mycelium</option>
+						<option value="29">Hard Stone</option>
+						<option value="30">Mithril (grey)</option>
+						<option value="31">Mithril (turquoise)</option>
+						<option value="32">Mithril (blue)</option>
+						<option value="33">Titanium</option>
+						<option value="34">Umber (orange)</option>
+						<option value="35">Umber (brown)</option>
+						<option value="36">Umber (Sandstone)</option>
+						<option value="37">Tungsten (Cobble)</option>
+						<option value="38">Tungsten (Clay)</option>
+						<option value="39">Glacite</option>
+						<option value="40">Ruby</option>
+						<option value="41">Amber</option>
+						<option value="42">Sapphire</option>
+						<option value="43">Jade</option>
+						<option value="44">Amethyst</option>
+						<option value="45">Opal</option>
+						<option value="46">Topaz</option>
+						<option value="47">Jasper</option>
+						<option value="48">Onyx</option>
+						<option value="49">Aquamarine</option>
+						<option value="50">Citrine</option>
+						<option value="51">Peridot</option>
+					</select>
+				</label>
+				<label>
+					Sell to:
+					<select id="sell-option">
+						<option value="1">NPC</option>
+						<option value="2">Sell Order</option>
+						<option value="3">Insta Sell</option>
+					</select>
+				</label>
+				<label>Efficiency: <input type="number" id="efficiency" min="1" max="100" /></label>
+				<br />
+				<div>Price: <span id="price"></span></div>
+				<div>Base Drop: <span id="base-drop"></span></div>
+				<div>Block Strength: <span id="block-strength"></span></div>
+				<div>Mining Speed to Insta Break: <span id="mining-speed-to-insta-break"></span></div>
+				<br />
+				<div>Fortune: <span id="fortune"></span></div>
+				<div>Spread: <span id="spread"></span></div>
+				<div>Compact: <span id="compact-percent"></span></div>
+				<br />
+				<div>Average Drop: <span id="average-drop"></span></div>
+				<divl>Profit per Block: <span id="profit-per-block"></span></divl>
+				<div>Mining Time: <span id="mining-time-ticks"></span> ticks</div>
+				<div>Mining Time: <span id="mining-time-seconds"></span> seconds</div>
+				<div>Blocks per Minute: <span id="blocks-per-minute"></span> per minute</div>
+				<div>Profit per Hour: <span id="profit-per-hour"></span>per hour</div>
+			</div>
+		</div>
 	</div>
 </body>
 </html>

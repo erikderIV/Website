@@ -1,20 +1,201 @@
-:root{
+:root {
 	--main-color: #c7088a;
-	--background-color: #123456;
+	--main-color-soft: #e04fb5;
+	--background-color: #0f1319;
+	--surface-color: #171d27;
+	--surface-hover: #1e2633;
+	--border-color: #2a3446;
+	--text-color: #d9dde5;
+	--muted-color: #8691a5;
+	--highlight-color: #f1e9ee;
+	--radius: 10px;
 }
 
-body{
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body {
 	margin: 0;
-	padding: 0;
-	font-family: system-ui, -apple-system, sans-serif;
+	min-height: 100vh;
+	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 	font-size: 1rem;
 	line-height: 1.6;
-	color: var(--main-color);
+	color: var(--text-color);
 	background-color: var(--background-color);
+	background-image: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(199, 8, 138, 0.18), transparent 70%);
+	background-repeat: no-repeat;
 }
 
-.content-layout{
+.content-layout {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	width: min(100% - 2rem, 560px);
+	margin: 0 auto;
+	padding: 12vh 0 4rem;
+}
+
+.page-title {
+	margin: 0 0 0.5rem;
+	font-size: clamp(2rem, 6vw, 2.75rem);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+	color: var(--highlight-color);
+}
+
+#username {
+	width: 100%;
+	padding: 0.85rem 1.1rem;
+	font: inherit;
+	color: var(--highlight-color);
+	background: var(--surface-color);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius);
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+	#username::placeholder {
+		color: var(--muted-color);
+	}
+
+	#username:focus {
+		outline: none;
+		border-color: var(--main-color);
+		box-shadow: 0 0 0 3px rgba(199, 8, 138, 0.3);
+	}
+
+.search-display {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	width: 100%;
+}
+
+	.search-display:empty {
+		display: none;
+	}
+
+	.search-display.has-result {
+		padding: 0.75rem 1rem;
+		background: var(--surface-color);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius);
+		cursor: pointer;
+		transition: background 0.15s, border-color 0.15s;
+	}
+
+		.search-display.has-result:hover,
+		.search-display.has-result:focus-visible {
+			background: var(--surface-hover);
+			border-color: var(--main-color);
+			outline: none;
+		}
+
+.avatar {
+	width: 52px;
+	height: 52px;
+	flex-shrink: 0;
+	border-radius: 8px;
+	image-rendering: pixelated;
+	background: var(--border-color);
+}
+
+.player-info {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.3;
+}
+
+.player-name {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--highlight-color);
+}
+
+.player-id {
+	font-size: 0.8rem;
+	color: var(--muted-color);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.search-hint {
+	margin-left: auto;
+	font-size: 0.85rem;
+	color: var(--main-color-soft);
+	white-space: nowrap;
+}
+
+.profiles-display {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.6rem;
+	width: 100%;
+}
+
+.profile-chip {
+	padding: 0.45rem 1rem;
+	font: inherit;
+	font-weight: 600;
+	color: var(--text-color);
+	background: var(--surface-color);
+	border: 1px solid var(--border-color);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+	.profile-chip:hover {
+		background: var(--surface-hover);
+		border-color: var(--main-color);
+	}
+
+	.profile-chip:focus-visible {
+		outline: 2px solid var(--main-color-soft);
+		outline-offset: 2px;
+	}
+
+/* Das aktuell im Spiel ausgewählte Profil */
+.profile-selected {
+	color: var(--highlight-color);
+	border-color: var(--main-color);
+}
+
+/* Das Profil, das gerade geladen wurde */
+.profile-active {
+	color: #fff;
+	background: var(--main-color);
+	border-color: var(--main-color);
+}
+
+.calculation-display {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-content: center;
+}
+
+.stats-display {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-content: center;
+}
+
+.mining-calculator {
 	display: flex;
 	justify-content: center;
-	align-items: center;
+	align-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
 }
