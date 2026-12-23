@@ -2,22 +2,38 @@ const input = document.getElementById("username");
 const searchDisplay = document.getElementById("search-display");
 const profilesDisplay = document.getElementById("profiles-display");
 
-async function search(event) {
-	const username = event.target.value;
+const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
+let searchId = 0;
+let searchTimeout;
 
-	if (!username || username.length < 3 || username.length > 16 || username.includes("@") || username.includes("#") || username.includes("!") || username.includes("-") || username.includes("ä") || username.includes("ü") || username.includes("ö")) {
+function search(event) {
+	const username = event.target.value.trim();
+	const currentId = ++searchId;
+
+	clearTimeout(searchTimeout);
+	clearResults();
+
+	if (!USERNAME_PATTERN.test(username)) {
 		return;
 	}
 
-	const data = await getData(username, null, null);
+	searchTimeout = setTimeout(() => showPlayer(username, currentId), 400);
+}
 
+function clearResults() {
 	searchDisplay.innerHTML = "";
 	searchDisplay.classList.remove("has-result");
 	searchDisplay.removeAttribute("tabindex");
 	searchDisplay.removeAttribute("role");
 	profilesDisplay.innerHTML = "";
+	delete searchDisplay.dataset.username;
+	window.clearProfile?.();
+}
 
-	if (data === null) {
+async function showPlayer(username, currentId) {
+	const data = await getData(username, null, null);
+
+	if (currentId !== searchId || data === null) {
 		return;
 	}
 
@@ -54,13 +70,22 @@ async function search(event) {
 	searchDisplay.dataset.username = player.username;
 }
 
-async function loadProfiles(event) {
+async function loadProfiles() {
 	const username = searchDisplay.dataset.username;
+	const currentId = searchId;
+
+	if (!username) {
+		return;
+	}
 
 	const data = await getData(username, "profiles", null);
 
+	if (currentId !== searchId) {
+		return;
+	}
+
 	profilesDisplay.innerHTML = "";
-	
+
 	if (data === null) {
 		return;
 	}
@@ -69,7 +94,7 @@ async function loadProfiles(event) {
 		return;
 	}
 
-	const profiles = data.profiles.profiles;
+	const profiles = data.profiles.profiles ?? [];
 
 	for (const profile of profiles) {
 		const span = document.createElement("button");
@@ -103,7 +128,8 @@ async function loadProfile(event) {
 
 	const data = await getData(username, "profile", id);
 
-	if (data === null) {
+	// Ignorieren, falls inzwischen ein anderes Profil oder ein anderer Name gewählt wurde
+	if (data === null || !span.isConnected || !span.classList.contains("profile-active")) {
 		return;
 	}
 
@@ -111,9 +137,11 @@ async function loadProfile(event) {
 		return;
 	}
 
-	const profile = data.profile.profile;
+	const member = data.profile.profile?.members?.[data.player.raw_id];
 
-	console.log(profile);
+	if (member) {
+		window.showProfile(member, `${data.player.raw_id}:${id}`);
+	}
 }
 
 async function getData(username, hypixelRequest, profile) {

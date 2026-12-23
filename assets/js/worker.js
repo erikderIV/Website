@@ -1,11 +1,10 @@
-export default {
-	async fetch(request, env, ctx) {
+async function handleRequest(request, env, ctx) {
 		const url = new URL(request.url);
 		const username = url.searchParams.get("name");
 		const profile = url.searchParams.get("profile");
 		const hypixelRequest = url.searchParams.get("hypixelRequest");
 
-		if (!username || username.length < 3 || username.length > 16 || username.includes("@") || username.includes("#") || username.includes("!") || username.includes("-") || username.includes("ä") || username.includes("ü") || username.includes("ö")) {
+		if (!username || !/^[A-Za-z0-9_]{3,16}$/.test(username)) {
 			return new Response(JSON.stringify({
 				success: false,
 				error: "USERNAME_NOT_VALID",
@@ -116,7 +115,7 @@ export default {
 			return result;
 		}
 		else if (hypixelRequest === "profile" && profile) {
-			const cacheKey = new Request(`https://api.hypixel.net/v2/skyblock/profile?profile=${encodeURIComponent(profile)}`);
+			const cacheKey = new Request(`https://api.hypixel.net/v2/skyblock/profile?profile=${encodeURIComponent(profile)}&player=${player.raw_id}`);
 
 			const cache = caches.default;
 
@@ -187,4 +186,21 @@ export default {
 			});
 		}
 	}
-}
+
+export default {
+	async fetch(request, env, ctx) {
+		try {
+			return await handleRequest(request, env, ctx);
+		} catch (error) {
+			console.error(error);
+
+			return new Response(JSON.stringify({ success: false, error: "INTERNAL_ERROR", player: {}, profiles: {}, profile: {} }), {
+				status: 500,
+				headers: {
+					"Content-Type": "application/json",
+					"Access-Control-Allow-Origin": "*"
+				}
+			});
+		}
+	}
+};
